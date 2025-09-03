@@ -1,0 +1,16 @@
+[build]
+builder = "nixpacks"
+
+[build.nixpacksConfig]
+providers = ["python"]
+
+[deploy]
+startCommand = "python -m uvicorn app:app --host 0.0.0.0 --port $PORT"
+healthcheckPath = "/health"
+healthcheckTimeout = 300
+restartPolicyType = "ON_FAILURE"
+
+[variables]
+PORT = "8000"
+PYTHONPATH = "/app"
+PYTHON_VERSION = "3.11"
